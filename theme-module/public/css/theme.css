@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════
+   THEME MODULE — Dark / Light
+   Generic version — works in any Laravel project.
+   Copy to: public/css/theme.css
+   ═══════════════════════════════════════════════ */
+
+/* Smooth transition on theme switch */
+body,
+body * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── Dark Mode — Base ── */
+body.dark-mode {
+    background: #0f0e1a !important;
+    color: #e2e8f0 !important;
+}
+
+/* ── Headings & Text ── */
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
+body.dark-mode h4, body.dark-mode h5, body.dark-mode h6,
+body.dark-mode p, body.dark-mode span, body.dark-mode label,
+body.dark-mode strong, body.dark-mode small {
+    color: #e2e8f0;
+}
+
+/* ── Cards (Bootstrap + custom) ── */
+body.dark-mode .card,
+body.dark-mode .card-body,
+body.dark-mode .card-header,
+body.dark-mode .card-footer,
+body.dark-mode [class*="card"] {
+    background: rgba(30, 27, 75, 0.75) !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+    color: #e2e8f0 !important;
+}
+
+/* ── Navbar / Header ── */
+body.dark-mode nav,
+body.dark-mode .navbar,
+body.dark-mode header,
+body.dark-mode [class*="header"],
+body.dark-mode [id*="header"] {
+    background: rgba(15, 14, 26, 0.92) !important;
+    border-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── Sidebar ── */
+body.dark-mode aside,
+body.dark-mode [id*="sidebar"],
+body.dark-mode [class*="sidebar"] {
+    background: #0f0e1a !important;
+    border-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── Tables ── */
+body.dark-mode table,
+body.dark-mode .table {
+    color: #cbd5e1 !important;
+}
+body.dark-mode table thead th,
+body.dark-mode .table thead th {
+    background: rgba(30, 27, 75, 0.6) !important;
+    color: #a5b4fc !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+}
+body.dark-mode table tbody td,
+body.dark-mode .table tbody td {
+    color: #cbd5e1 !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+}
+body.dark-mode table tbody tr:hover,
+body.dark-mode .table tbody tr:hover {
+    background: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* ── Forms ── */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background: rgba(30, 27, 75, 0.6) !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(99, 102, 241, 0.25) !important;
+}
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #64748b !important;
+}
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus,
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    background: rgba(30, 27, 75, 0.85) !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── Modals ── */
+body.dark-mode .modal-content {
+    background: rgba(15, 14, 26, 0.97) !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+    color: #e2e8f0 !important;
+}
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer {
+    border-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── Dropdowns ── */
+body.dark-mode .dropdown-menu {
+    background: rgba(15, 14, 26, 0.97) !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+}
+body.dark-mode .dropdown-item {
+    color: #cbd5e1 !important;
+}
+body.dark-mode .dropdown-item:hover,
+body.dark-mode .dropdown-item:focus {
+    background: rgba(99, 102, 241, 0.12) !important;
+    color: #fff !important;
+}
+body.dark-mode .dropdown-divider {
+    border-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── Alerts ── */
+body.dark-mode .alert {
+    background: rgba(30, 27, 75, 0.7) !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+    color: #e2e8f0 !important;
+}
+
+/* ── Badges ── */
+body.dark-mode .badge {
+    opacity: 0.9;
+}
+
+/* ── Borders & Dividers ── */
+body.dark-mode hr,
+body.dark-mode .border,
+body.dark-mode [class*="border"] {
+    border-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── List Groups ── */
+body.dark-mode .list-group-item {
+    background: rgba(30, 27, 75, 0.6) !important;
+    border-color: rgba(99, 102, 241, 0.15) !important;
+    color: #e2e8f0 !important;
+}
+body.dark-mode .list-group-item:hover {
+    background: rgba(99, 102, 241, 0.1) !important;
+}
+
+/* ── Scrollbar (optional, webkit only) ── */
+body.dark-mode ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+body.dark-mode ::-webkit-scrollbar-track {
+    background: #0f0e1a;
+}
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 4px;
+}
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+}
