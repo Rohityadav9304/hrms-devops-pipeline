@@ -24,4 +24,5 @@ Homestead.yaml
 Thumbs.db
 
 *.kiro
-*.md
+.env.docker
+.env.docker.*
