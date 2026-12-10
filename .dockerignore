@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+.env.docker
+vendor
+node_modules
+public/build
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+tests
+hrms.sql
+*.sql

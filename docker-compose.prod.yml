@@ -1,0 +1,60 @@
+name: hrms-prod
+
+services:
+  app:
+    image: hrms-app:prod
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8081
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: hrms_db
+      DB_USERNAME: hrms_user
+      DB_PASSWORD: ${HRMS_PG_PASSWORD:?Set HRMS_PG_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - hrms_prod_network
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile.prod
+    image: hrms-nginx:prod
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    depends_on:
+      - app
+    networks:
+      - hrms_prod_network
+
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hrms_db
+      POSTGRES_USER: hrms_user
+      POSTGRES_PASSWORD: ${HRMS_PG_PASSWORD:?Set HRMS_PG_PASSWORD}
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hrms_user -d hrms_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hrms_prod_network
+
+networks:
+  hrms_prod_network:
+    driver: bridge
+
+volumes:
+  postgres_prod_data:

@@ -8,9 +8,18 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  test-and-build:
     runs-on: ubuntu-latest
+
+    env:
+      APP_ENV: testing
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ":memory:"
 
     steps:
       - name: Checkout source code
@@ -20,11 +29,14 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: pgsql, pdo_pgsql, bcmath, intl, gd, zip
+          extensions: pgsql, pdo_pgsql, sqlite3, pdo_sqlite, bcmath, intl, gd, zip
           coverage: none
 
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist
+
+      - name: Run Laravel tests
+        run: php artisan test
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -37,3 +49,6 @@ jobs:
 
       - name: Build frontend assets
         run: npm run build
+
+      - name: Build production Docker image
+        run: docker build -f docker/php/Dockerfile.prod -t hrms-app:${{ github.sha }} .
